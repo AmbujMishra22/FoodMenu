@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FastBite – Order Food in Minutes</title>
+  <link rel="stylesheet" href="styles/main.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ======= NAVBAR ======= -->
+  <header>
+    <nav class="navbar">
+      <div class="logo">FastBite <span>🍔</span></div>
+
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#restaurants">Restaurants</a></li>
+        <li><a href="#deals">Deals</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li>
+          <button class="btn-cart" id="cart-toggle" aria-label="Open cart">
+            🛒 <span class="cart-badge" id="cart-count">0</span>
+          </button>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ======= HERO ======= -->
+  <section id="home" class="hero">
+    <div class="hero-content">
+      <span class="hero-tag">🚀 Fast Delivery · 30 min or free</span>
+      <h1>Hungry?<br>Order Food<br><em>in Minutes!</em></h1>
+      <p>Get <strong>20% off</strong> your first order with code <span class="promo-code">FASTBITE20</span></p>
+      <div class="hero-actions">
+        <button class="btn-cta" onclick="document.getElementById('restaurants').scrollIntoView({behavior:'smooth'})">Order Now →</button>
+        <a href="#deals" class="btn-secondary">See Deals</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-blob"></div>
+      <div class="hero-img-wrap">
+        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500&q=80" alt="Delicious Burger" />
+      </div>
+      <div class="floating-badge badge-1">⭐ 4.9 Rating</div>
+      <div class="floating-badge badge-2">🏎️ 25 min avg</div>
+    </div>
+  </section>
+
+  <!-- ======= DEALS ======= -->
+  <section id="deals" class="deals-section">
+    <h2>Today's Hot Deals</h2>
+    <div class="deals-grid">
+      <div class="deal-card">
+        <span class="deal-emoji">🍕</span>
+        <div>
+          <h3>Pizza Night</h3>
+          <p>Buy 1 get 1 free every Tuesday</p>
+        </div>
+        <span class="deal-tag">BOGO</span>
+      </div>
+      <div class="deal-card">
+        <span class="deal-emoji">🍜</span>
+        <div>
+          <h3>Noodle Rush</h3>
+          <p>Free delivery on orders over $15</p>
+        </div>
+        <span class="deal-tag">FREE DEL</span>
+      </div>
+      <div class="deal-card">
+        <span class="deal-emoji">🍣</span>
+        <div>
+          <h3>Sushi Sundays</h3>
+          <p>30% off all sushi restaurants</p>
+        </div>
+        <span class="deal-tag">30% OFF</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= RESTAURANT LISTINGS ======= -->
+  <section id="restaurants" class="restaurants">
+    <div class="section-header">
+      <h2>Popular Restaurants</h2>
+      <p>Fresh picks near you</p>
+    </div>
+    <div class="restaurant-grid" id="restaurant-grid">
+
+      <div class="restaurant-card" data-restaurant="burger-shack">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?w=400&q=80" alt="Burger Shack" />
+          <span class="card-tag">🔥 Trending</span>
+        </div>
+        <div class="card-body">
+          <h3>Burger Shack</h3>
+          <div class="card-meta">
+            <span>⭐ 4.5</span><span>·</span><span>500+ reviews</span><span>·</span><span>25 min</span>
+          </div>
+          <p class="card-cuisine">American · Burgers · Fries</p>
+          <button class="btn-view-menu" data-restaurant="burger-shack">View Menu</button>
+        </div>
+      </div>
+
+      <div class="restaurant-card" data-restaurant="pizza-palace">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400&q=80" alt="Pizza Palace" />
+          <span class="card-tag">🍕 New</span>
+        </div>
+        <div class="card-body">
+          <h3>Pizza Palace</h3>
+          <div class="card-meta">
+            <span>⭐ 4.7</span><span>·</span><span>300+ reviews</span><span>·</span><span>30 min</span>
+          </div>
+          <p class="card-cuisine">Italian · Pizza · Pasta</p>
+          <button class="btn-view-menu" data-restaurant="pizza-palace">View Menu</button>
+        </div>
+      </div>
+
+      <div class="restaurant-card" data-restaurant="sushi-zen">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1617196034183-421b4040ed20?w=400&q=80" alt="Sushi Zen" />
+          <span class="card-tag">🍣 Top Rated</span>
+        </div>
+        <div class="card-body">
+          <h3>Sushi Zen</h3>
+          <div class="card-meta">
+            <span>⭐ 4.8</span><span>·</span><span>800+ reviews</span><span>·</span><span>35 min</span>
+          </div>
+          <p class="card-cuisine">Japanese · Sushi · Ramen</p>
+          <button class="btn-view-menu" data-restaurant="sushi-zen">View Menu</button>
+        </div>
+      </div>
+
+      <div class="restaurant-card" data-restaurant="noodle-house">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1555126634-323283e090fa?w=400&q=80" alt="Noodle House" />
+          <span class="card-tag">🍜 Popular</span>
+        </div>
+        <div class="card-body">
+          <h3>Noodle House</h3>
+          <div class="card-meta">
+            <span>⭐ 4.4</span><span>·</span><span>250+ reviews</span><span>·</span><span>20 min</span>
+          </div>
+          <p class="card-cuisine">Chinese · Noodles · Dumplings</p>
+          <button class="btn-view-menu" data-restaurant="noodle-house">View Menu</button>
+        </div>
+      </div>
+
+      <div class="restaurant-card" data-restaurant="taco-fiesta">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=400&q=80" alt="Taco Fiesta" />
+          <span class="card-tag">🌮 Spicy</span>
+        </div>
+        <div class="card-body">
+          <h3>Taco Fiesta</h3>
+          <div class="card-meta">
+            <span>⭐ 4.6</span><span>·</span><span>420+ reviews</span><span>·</span><span>22 min</span>
+          </div>
+          <p class="card-cuisine">Mexican · Tacos · Burritos</p>
+          <button class="btn-view-menu" data-restaurant="taco-fiesta">View Menu</button>
+        </div>
+      </div>
+
+      <div class="restaurant-card" data-restaurant="green-garden">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400&q=80" alt="Green Garden" />
+          <span class="card-tag">🥗 Healthy</span>
+        </div>
+        <div class="card-body">
+          <h3>Green Garden</h3>
+          <div class="card-meta">
+            <span>⭐ 4.5</span><span>·</span><span>190+ reviews</span><span>·</span><span>28 min</span>
+          </div>
+          <p class="card-cuisine">Vegan · Salads · Bowls</p>
+          <button class="btn-view-menu" data-restaurant="green-garden">View Menu</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ======= MENU MODAL ======= -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal" id="menu-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <h2 id="modal-title">Restaurant Menu</h2>
+        <button class="close-btn" id="close-modal" aria-label="Close menu">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="menu-items-grid" id="menu-items-container">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======= CART SIDEBAR ======= -->
+  <div class="cart-overlay" id="cart-overlay"></div>
+  <div class="cart-sidebar" id="cart-sidebar" role="complementary" aria-label="Shopping cart">
+    <div class="cart-header">
+      <h2>🛒 Your Cart</h2>
+      <button class="close-cart" id="close-cart" aria-label="Close cart">&times;</button>
+    </div>
+    <div class="cart-items" id="cart-items">
+      <div class="empty-cart">
+        <span>🍽️</span>
+        <p>Your cart is empty</p>
+        <small>Add items from a restaurant to get started!</small>
+      </div>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-subtotal">
+        <span>Subtotal</span>
+        <span>$<span id="cart-total">0.00</span></span>
+      </div>
+      <div class="cart-subtotal">
+        <span>Delivery fee</span>
+        <span id="delivery-fee">$0.00</span>
+      </div>
+      <div class="cart-subtotal cart-grand">
+        <span>Total</span>
+        <span>$<span id="cart-grand-total">0.00</span></span>
+      </div>
+      <button class="btn-checkout" id="btn-checkout" disabled>
+        Checkout · $<span id="checkout-total">0.00</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ======= FOOTER ======= -->
+  <footer id="contact">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <div class="logo">FastBite 🍔</div>
+        <p>Hot food, fast delivery. Your city's favourite food app since 2024.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press</a></li>
+          <li><a href="#">Blog</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">Help Center</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Cookie Settings</a></li>
+        </ul>
+      </div>
+      <div class="footer-contact">
+        <h4>Contact</h4>
+        <p>📞 (123) 456-7890</p>
+        <p>📧 hello@fastbite.com</p>
+        <div class="social-links">
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+          <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 FastBite Inc. All rights reserved. Made with ❤️ for hungry people.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="scripts/app.js"></script>
+</body>
+</html>
